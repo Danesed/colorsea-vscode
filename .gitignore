@@ -1,0 +1,8 @@
+.vscode/
+.agent/
+node_modules
+.vsix
+.DS_Store
+*.vsix
+*.pyc
+__pycache__/

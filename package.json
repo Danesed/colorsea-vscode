@@ -1,0 +1,91 @@
+{
+  "name": "color-sea",
+  "displayName": "Color Sea",
+  "description": "A collection of vibrant, deep dark themes for VS Code.",
+  "version": "1.0.0",
+  "publisher": "danesed",
+  "icon": "images/logo.png",
+  "author": "Danilo Danese",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danesed/colorsea-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/danesed/colorsea-vscode/issues"
+  },
+  "homepage": "https://github.com/danesed/colorsea-vscode/blob/main/README.md",
+  "galleryBanner": {
+    "color": "#0e1b2a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.18.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "Themes",
+    "Dark Theme",
+    "color-theme",
+    "vscode-theme",
+    "editor-theme",
+    "color-sea"
+  ],
+  "scripts": {
+    "generate:themes": "PYTHONDONTWRITEBYTECODE=1 python3 generate_themes.py",
+    "vscode:prepublish": "npm run generate:themes",
+    "package:vsix": "npx vsce package",
+    "publish:marketplace": "npx vsce publish"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Color Sea Orange",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-orange.json"
+      },
+      {
+        "label": "Color Sea Red",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-red.json"
+      },
+      {
+        "label": "Color Sea Yellow",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-yellow.json"
+      },
+      {
+        "label": "Color Sea Purple",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-purple.json"
+      },
+      {
+        "label": "Color Sea Green",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-green.json"
+      },
+      {
+        "label": "Color Sea Blue",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-blue.json"
+      },
+      {
+        "label": "Color Sea Gray",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-gray.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/eslint-parser": "^7.28.5",
+    "@upstatement/eslint-config": "^3.0.0",
+    "@upstatement/prettier-config": "^1.1.0",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "prettier": "^3.7.4"
+  }
+}
