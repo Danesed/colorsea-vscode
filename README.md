@@ -1,6 +1,6 @@
 # Color Sea
 
-Color Sea is a collection of seven dark VS Code themes built around a shared deep-surface system and bold accent families that stay readable during long sessions.
+Color Sea is a collection of eight dark VS Code themes built around a shared deep-surface system and bold accent families that stay readable during long sessions.
 
 ## Variants
 
@@ -9,7 +9,8 @@ Color Sea is a collection of seven dark VS Code themes built around a shared dee
 - `Color Sea Yellow`
 - `Color Sea Purple`
 - `Color Sea Green`
-- `Color Sea Blue` -> inspired by `rubysea-vscode`
+- `Color Sea Racing Green`
+- `Color Sea Blue`
 - `Color Sea Gray`
 
 ## Design Notes

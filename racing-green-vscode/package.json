@@ -1,0 +1,45 @@
+{
+  "name": "racing-green-theme",
+  "displayName": "Racing Green",
+  "description": "A dark VS Code theme inspired by the British Racing Green color palette.",
+  "version": "1.0.0",
+  "publisher": "danesed",
+  "icon": "images/logo.png",
+  "author": "Danilo Danese",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danesed/colorsea-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/danesed/colorsea-vscode/issues"
+  },
+  "homepage": "https://github.com/danesed/colorsea-vscode/tree/main/racing-green-vscode",
+  "engines": {
+    "vscode": "^1.18.0"
+  },
+  "galleryBanner": {
+    "color": "#07231e",
+    "theme": "dark"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "racing green",
+    "british racing green",
+    "vscode theme",
+    "editor theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Racing Green",
+        "uiTheme": "vs-dark",
+        "path": "./themes/racing-green.json"
+      }
+    ]
+  }
+}

@@ -235,6 +235,43 @@ THEME_SPECS = {
         "accent_error": "#FF2D3B",
         "accent_warm": "#FF9F1C",
     },
+    "Racing Green": {
+        "surface_seed": "#004225",
+        "surface_deep": "#00261f",
+        "surface_editor": "#002d25",
+        "surface_mid": "#00593f",
+        "fg_muted": "#a7bcb3",
+        "fg_main": "#c7d1cb",
+        "fg_bright": "#ffffff",
+        "accent_primary": "#eeb729",
+        "accent_warning": "#eeb729",
+        "accent_info": "#6ee7d8",
+        "accent_added": "#9cebd7",
+        "accent_error": "#ff6253",
+        "accent_warm": "#eeb729",
+        "shadow": "#141414",
+        "color_overrides": {
+            "activityBarBadge.foreground": "#141414",
+            "badge.foreground": "#141414",
+            "button.foreground": "#141414",
+        },
+        "token_rule_overrides": {
+            "Keyword, Storage, Number, Constant": {
+                "foreground": "#e54034",
+            },
+        },
+        "token_rules_append": [
+            {
+                "name": "Racing Green Control Keywords",
+                "scope": [
+                    "keyword.control",
+                ],
+                "settings": {
+                    "foreground": "#e54034",
+                },
+            },
+        ],
+    },
     "Blue": {
         "surface_seed": "#1A2D4A",
         "accent_primary": "#FF595E",
@@ -261,6 +298,7 @@ LIGHT_ACCENT_COLORS = {
     "Yellow": "#FFF0A8",
     "Purple": "#DDD2FF",
     "Green": "#C8FFF4",
+    "Racing Green": "#fff4c2",
     "Blue": "#D1F1FF",
     "Gray": "#D8E8FF",
 }
@@ -358,22 +396,28 @@ def tune_surface_chroma(color_hex, anchor_hex, maximum_dchroma, minimum_ratio, m
 
 def build_role_palette(spec):
     surfaces = build_surface_roles(spec["surface_seed"])
+    surfaces["BG_DEEP"] = spec.get("surface_deep", surfaces["BG_DEEP"])
+    surfaces["BG_EDITOR"] = spec.get("surface_editor", surfaces["BG_EDITOR"])
+    surfaces["BG_MID"] = spec.get("surface_mid", surfaces["BG_MID"])
+
     bg_editor = surfaces["BG_EDITOR"]
     fg_muted = lift_until_contrast(
-        derive_neutral_role(bg_editor, "FG_MUTED"),
+        spec.get("fg_muted", derive_neutral_role(bg_editor, "FG_MUTED")),
         bg_editor,
         TEXT_VALIDATION["foreground"]["ratio"],
     )
     fg_main = lift_until_contrast(
-        derive_neutral_role(bg_editor, "FG_MAIN"),
+        spec.get("fg_main", derive_neutral_role(bg_editor, "FG_MAIN")),
         bg_editor,
         TEXT_VALIDATION["editor.foreground"]["ratio"],
     )
     fg_bright = lift_until_contrast(
-        derive_neutral_role(bg_editor, "FG_BRIGHT"),
+        spec.get("fg_bright", derive_neutral_role(bg_editor, "FG_BRIGHT")),
         bg_editor,
         TEXT_VALIDATION["descriptionForeground"]["ratio"],
     )
+    shadow = spec.get("shadow", derive_neutral_role(bg_editor, "SHADOW"))
+    ansi_dim = spec.get("ansi_dim", derive_neutral_role(bg_editor, "ANSI_DIM"))
 
     return {
         **surfaces,
@@ -386,8 +430,8 @@ def build_role_palette(spec):
         "ACCENT_QUA": spec["accent_added"],
         "ACCENT_OP": spec.get("accent_warm", spec["accent_primary"]),
         "ERROR": spec["accent_error"],
-        "SHADOW": derive_neutral_role(bg_editor, "SHADOW"),
-        "ANSI_DIM": derive_neutral_role(bg_editor, "ANSI_DIM"),
+        "SHADOW": shadow,
+        "ANSI_DIM": ansi_dim,
     }
 
 def build_color_map(spec):
@@ -497,6 +541,28 @@ def apply_color_map(source_json_str, color_map):
         result = pattern.sub(lambda m: tgt.lower() + m.group(1).lower(), result)
     return result
 
+def apply_spec_overrides(theme_data, spec):
+    color_overrides = spec.get("color_overrides", {})
+    if color_overrides:
+        colors = theme_data.setdefault("colors", {})
+        colors.update(color_overrides)
+
+    semantic_overrides = spec.get("semantic_token_overrides", {})
+    if semantic_overrides:
+        semantic_tokens = theme_data.setdefault("semanticTokenColors", {})
+        semantic_tokens.update(semantic_overrides)
+
+    token_rule_overrides = spec.get("token_rule_overrides", {})
+    if token_rule_overrides:
+        for rule in theme_data.setdefault("tokenColors", []):
+            override = token_rule_overrides.get(rule.get("name"))
+            if override:
+                rule.setdefault("settings", {}).update(override)
+
+    token_rules = spec.get("token_rules_append", [])
+    if token_rules:
+        theme_data.setdefault("tokenColors", []).extend(token_rules)
+
 def clean_json(content):
     content = re.sub(r'//.*?$', '', content, flags=re.MULTILINE)
     content = re.sub(r',\s*([}\]])', r'\1', content)
@@ -525,6 +591,8 @@ def generate_theme(source_str, name, spec, light_accent=None):
         colors["editorBracketMatch.border"] = la + "70"
         colors["editor.selectionHighlightBackground"] = la + "15"
         theme_data["colors"] = colors
+
+    apply_spec_overrides(theme_data, spec)
 
     metrics = validate_theme(name, theme_data)
     return json.dumps(theme_data, indent=2) + "\n", metrics
@@ -563,7 +631,7 @@ def main():
 
     for color_name, spec in THEME_SPECS.items():
         theme_label = f"{DISPLAY_NAME} {color_name}"
-        filename    = f"color-sea-{color_name.lower()}.json"
+        filename    = f"color-sea-{color_name.lower().replace(' ', '-')}.json"
         filepath    = os.path.join(themes_dir, filename)
         light_accent = LIGHT_ACCENT_COLORS.get(color_name)
 

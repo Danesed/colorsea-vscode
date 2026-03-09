@@ -6,6 +6,9 @@ __pycache__/**
 **/.DS_Store
 .gitignore
 generate_themes.py
+generate_racing_green.py
+ruby_sea_palette_tool.py
+generate_derived_theme.sh
 package-lock.json
 PUBLISHING.md
 prettier.config.js
