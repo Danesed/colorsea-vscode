@@ -1,8 +1,8 @@
 {
-  "name": "racing-green-theme",
-  "displayName": "Racing Green",
+  "name": "british-racing-green-theme",
+  "displayName": "British Racing Green Theme",
   "description": "A dark VS Code theme inspired by the British Racing Green color palette.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "danesed",
   "icon": "images/logo.png",
   "author": "Danilo Danese",
@@ -36,7 +36,7 @@
   "contributes": {
     "themes": [
       {
-        "label": "Racing Green",
+        "label": "British Racing Green Theme",
         "uiTheme": "vs-dark",
         "path": "./themes/racing-green.json"
       }
