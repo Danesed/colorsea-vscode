@@ -1,0 +1,45 @@
+{
+  "name": "daybreak-purple-vscode",
+  "displayName": "Colorful Daybreak Purple Theme",
+  "description": "A standalone dark VS Code theme inspired by the Colorful Daybreak palette.",
+  "version": "1.0.0",
+  "publisher": "danesed",
+  "icon": "images/logo.png",
+  "author": "Danilo Danese",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danesed/colorsea-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/danesed/colorsea-vscode/issues"
+  },
+  "homepage": "https://github.com/danesed/colorsea-vscode/tree/main/daybreak-purple-vscode",
+  "engines": {
+    "vscode": "^1.18.0"
+  },
+  "galleryBanner": {
+    "color": "#231c51",
+    "theme": "dark"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "daybreak",
+    "purple theme",
+    "vscode theme",
+    "editor theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Colorful Daybreak Purple Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/daybreak-purple.json"
+      }
+    ]
+  }
+}

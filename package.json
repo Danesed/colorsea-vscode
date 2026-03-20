@@ -36,7 +36,10 @@
   "scripts": {
     "generate:themes": "PYTHONDONTWRITEBYTECODE=1 python3 generate_themes.py",
     "generate:racing-green": "PYTHONDONTWRITEBYTECODE=1 python3 generate_racing_green.py",
-    "vscode:prepublish": "npm run generate:racing-green",
+    "generate:amber": "PYTHONDONTWRITEBYTECODE=1 python3 generate_amber.py",
+    "generate:vibrant-gray": "PYTHONDONTWRITEBYTECODE=1 python3 generate_vibrant_gray.py",
+    "generate:daybreak": "PYTHONDONTWRITEBYTECODE=1 python3 generate_daybreak.py",
+    "vscode:prepublish": "npm run generate:racing-green && npm run generate:amber && npm run generate:vibrant-gray && npm run generate:daybreak",
     "package:vsix": "npx vsce package",
     "publish:marketplace": "npx vsce publish"
   },
@@ -71,6 +74,21 @@
         "label": "Color Sea Racing Green",
         "uiTheme": "vs-dark",
         "path": "./themes/color-sea-racing-green.json"
+      },
+      {
+        "label": "Color Sea Amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-amber.json"
+      },
+      {
+        "label": "Vibrant Gray",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-vibrant-gray.json"
+      },
+      {
+        "label": "Colorful Daybreak",
+        "uiTheme": "vs-dark",
+        "path": "./themes/color-sea-daybreak.json"
       },
       {
         "label": "My Theme",

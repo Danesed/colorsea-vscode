@@ -1,6 +1,6 @@
 # Color Sea
 
-Color Sea is a collection of eight dark VS Code themes built around a shared deep-surface system and bold accent families that stay readable during long sessions.
+Color Sea is a collection of dark VS Code themes built around a shared deep-surface system and bold accent families that stay readable during long sessions.
 
 ## Variants
 
@@ -10,6 +10,9 @@ Color Sea is a collection of eight dark VS Code themes built around a shared dee
 - `Color Sea Purple`
 - `Color Sea Green`
 - `Color Sea Racing Green`
+- `Color Sea Amber`
+- `Vibrant Gray`
+- `Colorful Daybreak`
 - `Color Sea Blue`
 - `Color Sea Gray`
 
@@ -48,7 +51,7 @@ Then open `Preferences: Color Theme` in VS Code and select one of the `Color Sea
 
 ## Development
 
-- The source template lives in `themes/color-sea-template.json`.
+- The legacy shared generator lives in `generate_themes.py` and uses `themes/color-sea-template.json`.
+- The custom generators live in `generate_racing_green.py`, `generate_amber.py`, `generate_vibrant_gray.py`, and `generate_daybreak.py`.
 - Generated themes live in `themes/color-sea-*.json`.
-- Run `npm run generate:themes` after changing the generator or template.
-
+- Run `npm run vscode:prepublish` to regenerate the custom themes before packaging.
